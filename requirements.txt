@@ -6,6 +6,7 @@ scikit-learn
 python-dotenv
 google-genai
 requests
+python-dateutil
 streamlit-oauth
 gspread
 google-auth
