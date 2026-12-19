@@ -24,6 +24,11 @@ def dashboard():
     users = pd.DataFrame(users_sheet.get_all_records())
     expenses = pd.DataFrame(expenses_sheet.get_all_records())
 
+    if users.empty:
+        users = pd.DataFrame(columns=["Name", "Contact", "MonthlyIncome", "MonthlyBudget"])
+    if expenses.empty:
+        expenses = pd.DataFrame(columns=["Date", "Category", "Amount", "Description", "User"])
+
     # ================= FIX DATE ISSUE =================
     expenses["Date"] = pd.to_datetime(
         expenses["Date"],
