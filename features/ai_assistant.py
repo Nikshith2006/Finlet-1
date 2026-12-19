@@ -1,14 +1,7 @@
 import streamlit as st
-import google.generativeai as genai
-
-# Load API key safely from Streamlit Secrets (fallback to config.py if needed)
-try:
-    API_KEY = st.secrets["GEMINI_API_KEY"]
-except Exception:
-    from config import GOOGLE_API_KEYS
-    API_KEY = GOOGLE_API_KEYS[0]
-
-genai.configure(api_key=API_KEY)
+from google import genai
+from google.genai import types
+from config import GOOGLE_API_KEYS
 
 
 def ai_financial_assistant(income, budget, total):
@@ -40,6 +33,10 @@ def ai_financial_assistant(income, budget, total):
             st.warning("Please enter a question first.")
             return
 
+        if not GOOGLE_API_KEYS or not GOOGLE_API_KEYS[0]:
+            st.error("AI Error: No Gemini API key found in Streamlit Secrets or .env.")
+            return
+
         context = f"""
 You are a smart Indian personal finance assistant.
 
@@ -63,10 +60,11 @@ RESPONSE FORMAT:
 
         with st.spinner("🤖 Thinking..."):
             try:
-                model = genai.GenerativeModel("gemini-2.5-flash")
-                response = model.generate_content(
-                    f"{context}\nUser Question: {question}",
-                    generation_config={"temperature": 0.7}
+                client = genai.Client(api_key=GOOGLE_API_KEYS[0])
+                response = client.models.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=f"{context}\nUser Question: {question}",
+                    config=types.GenerateContentConfig(temperature=0.7)
                 )
                 if response and response.text:
                     st.session_state.ai_response = response.text
