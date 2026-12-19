@@ -1,3 +1,4 @@
+import traceback
 import streamlit as st
 from google import genai
 from google.genai import types
@@ -78,6 +79,7 @@ RESPONSE FORMAT:
                     st.error("Received an empty response from the AI.")
             except Exception as e:
                 st.error(f"AI Error: {e}")
+                st.code(traceback.format_exc())
 
     if st.session_state.ai_response:
         st.success(st.session_state.ai_response)
