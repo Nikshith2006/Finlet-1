@@ -1,28 +1,9 @@
 import streamlit as st
 import pandas as pd
-import os
 import requests
-from dotenv import load_dotenv
-from streamlit_oauth import OAuth2Component
 
+from config import oauth2
 from database import users_sheet
-
-load_dotenv()
-
-# Read from Streamlit Secrets on Cloud, fallback to .env locally
-GOOGLE_CLIENT_ID = st.secrets.get("GOOGLE_CLIENT_ID", os.getenv("GOOGLE_CLIENT_ID"))
-GOOGLE_CLIENT_SECRET = st.secrets.get("GOOGLE_CLIENT_SECRET", os.getenv("GOOGLE_CLIENT_SECRET"))
-
-AUTHORIZE_URL = "https://accounts.google.com/o/oauth2/auth"
-TOKEN_URL = "https://oauth2.googleapis.com/token"
-
-oauth2 = OAuth2Component(
-    GOOGLE_CLIENT_ID,
-    GOOGLE_CLIENT_SECRET,
-    AUTHORIZE_URL,
-    TOKEN_URL,
-    TOKEN_URL
-)
 
 
 def _get_users_df():
