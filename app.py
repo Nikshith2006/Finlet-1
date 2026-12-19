@@ -5,7 +5,7 @@ import streamlit as st
 from auth import login
 from features.dashboard import dashboard
 
-st.set_page_config(page_title="FinGPT", layout="wide")
+st.set_page_config(page_title="Finlet", layout="wide")
 
 if "user" not in st.session_state:
     st.session_state.user=None
