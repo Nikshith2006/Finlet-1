@@ -37,6 +37,12 @@ def ai_financial_assistant(income, budget, total):
             st.error("AI Error: No Gemini API key found in Streamlit Secrets or .env.")
             return
 
+        # Safely unwrap if the secret is a nested list
+        raw_key = GOOGLE_API_KEYS[0]
+        while isinstance(raw_key, (list, tuple)):
+            raw_key = raw_key[0]
+        api_key = str(raw_key).strip()
+
         context = f"""
 You are a smart Indian personal finance assistant.
 
@@ -60,7 +66,7 @@ RESPONSE FORMAT:
 
         with st.spinner("🤖 Thinking..."):
             try:
-                client = genai.Client(api_key=GOOGLE_API_KEYS[0])
+                client = genai.Client(api_key=api_key)
                 response = client.models.generate_content(
                     model="gemini-2.5-flash",
                     contents=f"{context}\nUser Question: {question}",
